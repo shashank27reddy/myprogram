@@ -3,112 +3,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VTOP Login - Demo</title>
+<title>Reddy University</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:#eef4ff;}
+
+header{
+position:fixed;
+width:100%;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#0D47A1;
+color:#fff;
+z-index:100;
 }
 
-body{
-    background:linear-gradient(to right,#004080,#0099cc);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+nav a{
+color:#fff;
+margin-left:20px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
 }
 
-.container{
-    width:380px;
-    background:#fff;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 8px 20px rgba(0,0,0,0.3);
-    text-align:center;
+nav a:hover{
+color:#FFD54F;
 }
 
-.logo{
-    font-size:30px;
-    color:#003366;
-    font-weight:bold;
-    margin-bottom:10px;
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+animation:zoom 12s infinite alternate;
 }
 
-h2{
-    color:#444;
-    margin-bottom:20px;
+.hero h1{
+font-size:55px;
+animation:down 1s;
 }
 
-input{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    border:1px solid #ccc;
-    border-radius:6px;
-    font-size:16px;
+.hero p{
+font-size:20px;
+margin:20px;
 }
 
 button{
-    width:100%;
-    padding:12px;
-    background:#004080;
-    color:white;
-    border:none;
-    border-radius:6px;
-    font-size:18px;
-    cursor:pointer;
+padding:14px 35px;
+background:#ff9800;
+color:#fff;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:.4s;
 }
 
 button:hover{
-    background:#0066cc;
+transform:scale(1.08);
+background:#ff5722;
 }
 
-.links{
-    margin-top:15px;
+section{
+padding:80px 8%;
 }
 
-.links a{
-    text-decoration:none;
-    color:#004080;
-    font-size:14px;
+h2{
+text-align:center;
+color:#0D47A1;
+margin-bottom:35px;
+font-size:38px;
 }
 
-.footer{
-    margin-top:20px;
-    font-size:12px;
-    color:gray;
+.about{
+display:flex;
+align-items:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.about img{
+width:420px;
+border-radius:15px;
+transition:.5s;
+}
+
+.about img:hover{
+transform:scale(1.05);
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:#fff;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+transition:.5s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+transition:.5s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.card h3{
+padding:15px;
+color:#1565C0;
+}
+
+.card p{
+padding:0 15px 20px;
+}
+
+form{
+max-width:600px;
+margin:auto;
+background:#fff;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+footer{
+background:#0D47A1;
+color:#fff;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+@keyframes down{
+from{opacity:0;transform:translateY(-40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes zoom{
+from{background-size:100%;}
+to{background-size:110%;}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+<h2 style="color:white;">🎓 Reddy University</h2>
 
-<div class="logo">VTOP</div>
+<nav>
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#departments">Departments</a>
+<a href="#register">Register</a>
+</nav>
+</header>
 
-<h2>Student Login (Demo)</h2>
+<section class="hero">
+
+<div>
+
+<h1>Welcome to Reddy University</h1>
+
+<p>Empowering Future Leaders Through Innovation & Excellence</p>
+
+<button onclick="document.getElementById('register').scrollIntoView()">
+Apply Now
+</button>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2>About Reddy University</h2>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f?auto=format&fit=crop&w=900&q=80">
+
+<p>
+
+Reddy University offers world-class education with modern classrooms,
+advanced laboratories, experienced faculty, excellent placements,
+sports facilities and innovation centres.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="departments">
+
+<h2>Departments</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80">
+
+<h3>💻 Computer Science</h3>
+
+<p>AI, Cloud Computing, Cyber Security</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80">
+
+<h3>⚡ Electronics</h3>
+
+<p>Embedded Systems, IoT & VLSI</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="register">
+
+<h2>Registration</h2>
 
 <form>
-<input type="text" placeholder="Username" required>
 
-<input type="password" placeholder="Password" required>
+<input type="text" placeholder="Full Name">
 
-<button type="submit">Sign In</button>
+<input type="email" placeholder="Email">
+
+<select>
+
+<option>Select Department</option>
+
+<option>Computer Science</option>
+
+<option>Electronics</option>
+
+</select>
+
+<button type="button" onclick="alert('Registration Successful')">
+
+Submit
+
+</button>
+
 </form>
 
-<div class="links">
-<a href="#">Forgot Password?</a>
-</div>
+</section>
 
-<div class="footer">
-© 2026 Demo Student Portal
-</div>
+<footer>
 
-</div>
+<h3>🎓 Reddy University</h3>
+
+<p>New Joinee Portal</p>
+
+<p>© 2026 All Rights Reserved</p>
+
+</footer>
 
 </body>
 </html>
